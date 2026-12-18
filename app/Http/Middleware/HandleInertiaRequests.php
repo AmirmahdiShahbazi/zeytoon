@@ -45,6 +45,7 @@ class HandleInertiaRequests extends Middleware
                 'secondary_color' => $settings?->secondary_color ?? '#C87955',
                 'background_color' => $settings?->background_color ?? '#F7F5EF',
             ],
+            'demo_mode' => config('zeytoon.demo_mode'),
         ];
     }
 }

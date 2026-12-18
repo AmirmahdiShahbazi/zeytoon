@@ -1,8 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Menu, X, CalendarCheck, Utensils } from 'lucide-vue-next';
-
+import { Menu, X, CalendarCheck, Utensils, ShieldCheck } from 'lucide-vue-next';
 const props = defineProps({
     settings: { type: Object, default: () => ({}) },
 });
@@ -10,6 +9,7 @@ const props = defineProps({
 const page = usePage();
 const mobileOpen = ref(false);
 const isScrolled = ref(false);
+const demoMode = computed(() => Boolean(page.props.demo_mode));
 
 const restaurantName = computed(() => props.settings?.restaurant_name || page.props.branding?.restaurant_name || 'رستوران زیتون');
 
@@ -91,6 +91,15 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                     <span>رزرو میز</span>
                 </Link>
 
+                <Link
+                    v-if="demoMode"
+                    href="/admin"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-terracotta text-terracotta text-sm font-medium hover:bg-terracotta hover:text-white transition"
+                >
+                    <ShieldCheck class="w-4 h-4" />
+                    <span>پنل مدیریت (دمو)</span>
+                </Link>
+
                 <button
                     type="button"
                     aria-label="باز کردن منو"
@@ -121,6 +130,15 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll));
                 ]"
             >
                 {{ item.label }}
+            </Link>
+            <Link
+                v-if="demoMode"
+                href="/admin"
+                @click="mobileOpen = false"
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-terracotta bg-terracotta/10"
+            >
+                <ShieldCheck class="w-4 h-4" />
+                <span>ورود به پنل مدیریت (دمو)</span>
             </Link>
         </div>
     </header>
