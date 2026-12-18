@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/vazirmatn";
+
+@layer base {
+    :root {
+        --color-primary: #293D2F;      /* سبز زیتونی تیره */
+        --color-secondary: #C87955;    /* آجری ملایم */
+        --color-background: #F7F5EF;   /* کرم روشن */
+        --color-surface: #FFFFFF;      /* سفید کارت‌ها */
+        --color-ink: #252923;          /* متن اصلی */
+        --color-muted: #77796F;        /* متن فرعی */
+        --color-border: #E8E5DC;       /* خطوط و حاشیه‌ها */
+
+        /* رنگ‌های وضعیت پنل مدیریت */
+        --color-success: #2E7D52;
+        --color-warning: #D99A36;
+        --color-danger: #C94C4C;
+        --color-info: #3976B8;
+    }
+
+    html {
+        font-family: 'Vazirmatn Variable', Tahoma, sans-serif;
+        direction: rtl;
+        text-align: right;
+    }
+
+    /* جلوگیری از به‌هم‌ریختگی اعداد لاتین، ایمیل و شماره تماس */
+    .ltr-content {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+}
+
+@theme {
+    --font-sans: "Vazirmatn Variable", Tahoma, sans-serif;
+
+    --color-olive: var(--color-primary);
+    --color-terracotta: var(--color-secondary);
+    --color-cream: var(--color-background);
+    --color-surface: var(--color-surface);
+    --color-ink: var(--color-ink);
+    --color-muted: var(--color-muted);
+    --color-line: var(--color-border);
+
+    --color-status-success: var(--color-success);
+    --color-status-warning: var(--color-warning);
+    --color-status-danger: var(--color-danger);
+    --color-status-info: var(--color-info);
+}
