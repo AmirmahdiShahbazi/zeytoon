@@ -11,8 +11,23 @@ class ReservationController extends Controller
 {
     public function store(ReservationRequest $request): RedirectResponse
     {
+        $validated = $request->validated();
+
+        if (config('zeytoon.demo_mode')) {
+            return back()->with([
+                'success' => 'درخواست آزمایشی شما با موفقیت بررسی شد. (در نسخه دمو، اطلاعات در پایگاه داده ذخیره نمی‌شوند.)',
+                'reservation_summary' => [
+                    'id' => 'دمو',
+                    'customer_name' => $validated['customer_name'],
+                    'guest_count' => $validated['guest_count'],
+                    'reservation_date' => $validated['reservation_date'],
+                    'reservation_time' => $validated['reservation_time'],
+                ],
+            ]);
+        }
+
         $reservation = Reservation::create([
-            ...$request->validated(),
+            ...$validated,
             'status' => Reservation::STATUS_PENDING,
         ]);
 

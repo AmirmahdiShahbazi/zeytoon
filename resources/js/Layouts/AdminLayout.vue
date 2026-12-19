@@ -29,6 +29,7 @@ const mobileOpen = ref(false);
 const user = computed(() => page.props.auth?.user);
 const flash = computed(() => page.props.flash || {});
 const restaurantName = computed(() => page.props.branding?.restaurant_name || 'رستوران');
+const demoMode = computed(() => Boolean(page.props.demo_mode));
 
 const navItems = [
     { label: 'داشبورد', href: '/admin', icon: LayoutDashboard, exact: true },
@@ -127,7 +128,12 @@ const isActive = (item) => {
             <div v-if="page.url.split('?')[0] !== '/admin'" class="mb-4">
                 <BackButton fallback="/admin" />
             </div>
-
+            <div
+                v-if="demoMode"
+                class="mb-5 rounded-xl bg-status-info/10 border border-status-info/30 text-status-info px-4 py-3 text-xs sm:text-sm font-medium"
+            >
+                شما در حال مشاهده <strong>نسخه دمو زیتون</strong> هستید. تمام بخش‌ها برای بررسی فعال‌اند، اما امکان ثبت، ویرایش یا حذف اطلاعات در پایگاه داده غیرفعال شده است.
+            </div>
             <div
                 v-if="flash.success"
                 class="mb-5 rounded-xl bg-status-success/10 border border-status-success/30 text-status-success px-4 py-3 text-sm font-medium"
